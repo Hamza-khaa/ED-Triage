@@ -1,0 +1,40 @@
+{
+  "accuracy": 0.8996962228463347,
+  "f1_weighted": 0.8753677339479199,
+  "features": [
+    "systolic_bp",
+    "diastolic_bp",
+    "heart_rate",
+    "respiratory_rate",
+    "temperature",
+    "spo2",
+    "pain_score",
+    "wbc",
+    "hemoglobin",
+    "platelet_count",
+    "sodium",
+    "potassium",
+    "creatinine",
+    "glucose",
+    "troponin",
+    "bnp",
+    "lactate",
+    "inr",
+    "age",
+    "sex_encoded",
+    "shock_index",
+    "pulse_pressure",
+    "map"
+  ],
+  "num_classes": 5,
+  "class_mapping": {
+    "0": "ESI-1",
+    "1": "ESI-2",
+    "2": "ESI-3",
+    "3": "ESI-4",
+    "4": "ESI-5"
+  },
+  "training_samples": 69787,
+  "test_samples": 17447,
+  "note": "Trained on vitals + labs + demographics only. No text features (avoids label leakage)."
+}

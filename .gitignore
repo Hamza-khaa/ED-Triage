@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+*.env
+
+# Data files (large)
+data/monitoring.db
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+~$*
+
+# Uploads (user-generated)
+uploads/
+
+# Model cache
+data/rag_embeddings_cache.npy

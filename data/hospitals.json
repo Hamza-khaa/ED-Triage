@@ -1,0 +1,131 @@
+{
+  "clinic_location": {
+    "name": "ED Triage Clinic",
+    "lat": 33.6938,
+    "lng": 73.0551,
+    "address": "Blue Area, Islamabad"
+  },
+  "hospitals": [
+    {
+      "id": "pims",
+      "name": "PIMS - Pakistan Institute of Medical Sciences",
+      "lat": 33.6951,
+      "lng": 73.0486,
+      "specialties": ["Emergency", "ICU", "Trauma", "Cardiology", "Neurology", "Pulmonology", "General_Surgery", "Internal_Medicine", "Orthopedics", "Radiology", "Cardiac_Cath"],
+      "bed_capacity": 900,
+      "current_occupancy": 0.72,
+      "phone": "051-9261170",
+      "address": "G-8/3, Islamabad"
+    },
+    {
+      "id": "shifa",
+      "name": "Shifa International Hospital",
+      "lat": 33.6600,
+      "lng": 73.0441,
+      "specialties": ["Emergency", "ICU", "Trauma", "Cardiology", "Neurology", "Pulmonology", "General_Surgery", "Internal_Medicine", "Orthopedics", "Radiology", "Cardiac_Cath", "Oncology"],
+      "bed_capacity": 550,
+      "current_occupancy": 0.65,
+      "phone": "051-8464646",
+      "address": "Sector H-8/4, Islamabad"
+    },
+    {
+      "id": "polyclinic",
+      "name": "Federal Government Polyclinic Hospital",
+      "lat": 33.7100,
+      "lng": 73.0580,
+      "specialties": ["Emergency", "ICU", "Cardiology", "Neurology", "Internal_Medicine", "General_Surgery", "Radiology", "Pulmonology"],
+      "bed_capacity": 450,
+      "current_occupancy": 0.78,
+      "phone": "051-9214965",
+      "address": "G-6/2, Islamabad"
+    },
+    {
+      "id": "maroof",
+      "name": "Maroof International Hospital",
+      "lat": 33.6755,
+      "lng": 73.0245,
+      "specialties": ["Emergency", "ICU", "Cardiology", "Internal_Medicine", "General_Surgery", "Orthopedics", "Radiology", "Pulmonology"],
+      "bed_capacity": 200,
+      "current_occupancy": 0.58,
+      "phone": "051-2743410",
+      "address": "Sector F-10, Islamabad"
+    },
+    {
+      "id": "ali_medical",
+      "name": "Ali Medical Centre",
+      "lat": 33.7070,
+      "lng": 73.0620,
+      "specialties": ["Emergency", "ICU", "Cardiology", "Neurology", "Internal_Medicine", "Radiology"],
+      "bed_capacity": 150,
+      "current_occupancy": 0.60,
+      "phone": "051-2870361",
+      "address": "G-6/1-4, Islamabad"
+    },
+    {
+      "id": "krl",
+      "name": "KRL General Hospital",
+      "lat": 33.6700,
+      "lng": 73.0800,
+      "specialties": ["Emergency", "ICU", "Internal_Medicine", "General_Surgery", "Orthopedics", "Radiology"],
+      "bed_capacity": 300,
+      "current_occupancy": 0.70,
+      "phone": "051-9258441",
+      "address": "G-9/1, Islamabad"
+    },
+    {
+      "id": "quaid_e_azam",
+      "name": "Quaid-e-Azam International Hospital",
+      "lat": 33.6505,
+      "lng": 73.0297,
+      "specialties": ["Emergency", "ICU", "Trauma", "Cardiology", "Neurology", "Pulmonology", "General_Surgery", "Internal_Medicine", "Orthopedics", "Radiology", "Cardiac_Cath"],
+      "bed_capacity": 400,
+      "current_occupancy": 0.55,
+      "phone": "051-8449100",
+      "address": "Near Serena Hotel, Islamabad"
+    },
+    {
+      "id": "holy_family",
+      "name": "Holy Family Hospital",
+      "lat": 33.5986,
+      "lng": 73.0480,
+      "specialties": ["Emergency", "ICU", "Trauma", "Cardiology", "Neurology", "Pulmonology", "General_Surgery", "Internal_Medicine", "Orthopedics", "Radiology"],
+      "bed_capacity": 700,
+      "current_occupancy": 0.82,
+      "phone": "051-9290301",
+      "address": "Satellite Town, Rawalpindi"
+    },
+    {
+      "id": "benazir_bhutto",
+      "name": "Benazir Bhutto Hospital",
+      "lat": 33.5915,
+      "lng": 73.0590,
+      "specialties": ["Emergency", "ICU", "Trauma", "Internal_Medicine", "General_Surgery", "Orthopedics", "Radiology"],
+      "bed_capacity": 600,
+      "current_occupancy": 0.85,
+      "phone": "051-9290601",
+      "address": "Murree Road, Rawalpindi"
+    },
+    {
+      "id": "cmh_rawalpindi",
+      "name": "CMH Rawalpindi",
+      "lat": 33.5651,
+      "lng": 73.0474,
+      "specialties": ["Emergency", "ICU", "Trauma", "Cardiology", "Neurology", "Pulmonology", "General_Surgery", "Internal_Medicine", "Orthopedics", "Radiology", "Cardiac_Cath"],
+      "bed_capacity": 800,
+      "current_occupancy": 0.60,
+      "phone": "051-9270614",
+      "address": "Abid Majeed Road, Rawalpindi"
+    },
+    {
+      "id": "fauji_foundation",
+      "name": "Fauji Foundation Hospital",
+      "lat": 33.5539,
+      "lng": 73.0930,
+      "specialties": ["Emergency", "ICU", "Cardiology", "Neurology", "Internal_Medicine", "General_Surgery", "Radiology"],
+      "bed_capacity": 350,
+      "current_occupancy": 0.62,
+      "phone": "051-5788281",
+      "address": "Westridge, Rawalpindi"
+    }
+  ]
+}

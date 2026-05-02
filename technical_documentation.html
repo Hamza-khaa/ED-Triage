@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Clinical Intelligence — Technical Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Source+Code+Pro:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg: #fafbfc;
+            --bg-card: #ffffff;
+            --bg-code: #f6f8fa;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --purple: #7c3aed;
+            --cyan: #0891b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Cover Page */
+        .cover {
+            text-align: center;
+            padding: 6rem 2rem;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 4rem;
+        }
+        .cover h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+        .cover .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+        .cover .meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 2;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .toc h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+        .toc ol {
+            padding-left: 1.5rem;
+        }
+        .toc li {
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .toc a:hover { text-decoration: underline; }
+
+        /* Section headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+        h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--purple);
+            margin-top: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        p { margin-bottom: 1rem; }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            overflow-x: auto;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+        code {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.88em;
+            background: var(--bg-code);
+            padding: 0.15em 0.4em;
+            border-radius: 3px;
+            color: var(--purple);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        th {
+            background: var(--bg-code);
+            text-align: left;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        td {
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        tr:nth-child(even) td { background: var(--border-light); }
+
+        /* Info boxes */
+        .info-box {
+            border-left: 4px solid var(--accent);
+            background: var(--accent-light);
+            padding: 1rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 1.5rem;
+        }
+        .info-box.warning {
+            border-left-color: var(--warning);
+            background: #fef3c7;
+        }
+        .info-box.success {
+            border-left-color: var(--success);
+            background: #d1fae5;
+        }
+
+        /* File header */
+        .file-header {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .file-header .path { font-weight: 500; }
+        .file-header .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+        .file-body {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Pipeline diagram */
+        .pipeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        .pipeline .step {
+            background: var(--accent-light);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .pipeline .arrow {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Lists */
+        ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.3rem; }
+
+        /* Emphasis */
+        strong { color: var(--text-primary); }
+        em { color: var(--text-secondary); font-style: italic; }
+
+        .page-break { page-break-after: always; margin: 3rem 0; border-top: 1px solid var(--border); }
+
+        /* Print styles */
+        @media print {
+            body { font-size: 11pt; }
+            .container { max-width: 100%; padding: 1rem; }
+            pre { font-size: 9pt; }
+            h2 { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+    <h1>Agentic Clinical Intelligence Partner</h1>
+    <p class="subtitle">Technical Documentation &amp; Implementation Guide</p>
+    <p class="subtitle" style="font-size:0.95rem;">A Multi-Agent System for Emergency Department Triage &amp; Continuous Patient Monitoring</p>
+    <div class="meta">
+        <p>Semester Project — Computer Science</p>
+        <p>May 2026</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ TABLE OF CONTENTS -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#overview">System Overview &amp; Architecture</a></li>
+        <li><a href="#state">Shared State Schema (state.py)</a></li>
+        <li><a href="#orchestrator">Orchestrator — Pipeline Controller (graph.py)</a></li>
+        <li><a href="#intake">Agent 1: Intake Agent — NLP &amp; ICD-10 Matching</a></li>
+        <li><a href="#router">Agent 2: Router Agent — Conditional Activation</a></li>
+        <li><a href="#risk">Agent 3: Risk Scoring Agent — XGBoost Classifier</a></li>
+        <li><a href="#knn">Agent 4: Similar Patient Agent — KNN Search</a></li>
+        <li><a href="#cluster">Agent 5: Cluster Agent — K-Means Profiling</a></li>
+        <li><a href="#imaging">Agent 6: Imaging Agent — DenseNet-121 + GradCAM</a></li>
+        <li><a href="#referral">Agent 7: Referral Agent — A* Pathfinding</a></li>
+        <li><a href="#audit">Agent 8: Audit Agent — Safety Cross-Validation</a></li>
+        <li><a href="#rag">Agent 9: RAG Agent — FAISS + Gemini</a></li>
+        <li><a href="#trend">Agent 10: Trend Agent — Linear Regression Monitoring</a></li>
+        <li><a href="#training">Model Training Scripts</a></li>
+        <li><a href="#ui">Dashboard (app.py)</a></li>
+        <li><a href="#utilities">Utility &amp; Test Files</a></li>
+    </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 1. OVERVIEW -->
+<h2 id="overview">1. System Overview &amp; Architecture</h2>
+
+<p>The system implements a <strong>sequential multi-agent pipeline</strong> where each agent reads from and writes to a shared state dictionary. The orchestrator runs agents in order, with conditional routing based on patient urgency.</p>
+
+<div class="pipeline">
+    <span class="step">Intake</span><span class="arrow">→</span>
+    <span class="step">Router</span><span class="arrow">→</span>
+    <span class="step">Imaging</span><span class="arrow">→</span>
+    <span class="step">Risk Scoring</span><span class="arrow">→</span>
+    <span class="step">KNN</span><span class="arrow">→</span>
+    <span class="step">Reconciliation</span><span class="arrow">→</span>
+    <span class="step">K-Means</span><span class="arrow">→</span>
+    <span class="step">Referral</span><span class="arrow">→</span>
+    <span class="step">Audit</span><span class="arrow">→</span>
+    <span class="step">RAG</span>
+</div>
+
+<h3>Technology Stack</h3>
+<table>
+    <tr><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>ESI Prediction</td><td>XGBoost (300 trees, 5-class)</td><td>Predict triage level from 23 features</td></tr>
+    <tr><td>Patient Similarity</td><td>KNN (k=5, Ball Tree, Euclidean)</td><td>Find 5 most similar historical patients</td></tr>
+    <tr><td>Patient Profiling</td><td>K-Means (K=5, StandardScaler)</td><td>Assign to learned clinical cluster</td></tr>
+    <tr><td>Trend Detection</td><td>Linear Regression (per-vital)</td><td>Detect deterioration slopes, predict future values</td></tr>
+    <tr><td>X-ray Analysis</td><td>DenseNet-121 + CLAHE + GradCAM</td><td>Detect 18 pathologies with visual explanation</td></tr>
+    <tr><td>Clinical Guidelines</td><td>FAISS (IndexFlatIP) + Gemini</td><td>Semantic retrieval + treatment generation</td></tr>
+    <tr><td>ICD-10 Matching</td><td>RapidFuzz (partial_ratio &gt; 85%)</td><td>Fuzzy symptom-to-disease code matching</td></tr>
+    <tr><td>Hospital Routing</td><td>A* Search + Haversine</td><td>Find nearest hospital with required specialty</td></tr>
+    <tr><td>LLM</td><td>Google Gemini 2.0 Flash</td><td>Generate structured treatment recommendations</td></tr>
+    <tr><td>Embeddings</td><td>gemini-embedding-001 (768-dim)</td><td>Embed clinical guidelines for FAISS</td></tr>
+    <tr><td>UI</td><td>Streamlit + Plotly</td><td>Interactive dashboard with live charts</td></tr>
+    <tr><td>Database</td><td>SQLite</td><td>Persistent monitoring readings &amp; alerts</td></tr>
+</table>
+
+<h3>Dataset</h3>
+<p><strong>data/esi_dataset.csv</strong> — 87,234 emergency department encounters with vitals, labs, demographics, chief complaint, and ESI level (1–5) assigned by human triage nurses. Used for training XGBoost, KNN index, and K-Means clustering.</p>
+
+<!-- ═══════════════════════════════════════════════════════════ 2. STATE -->
+<h2 id="state">2. Shared State Schema</h2>
+
+<div class="file-header">
+    <span class="path">agents/state.py</span>
+    <span class="badge">TypedDict</span>
+</div>
+<div class="file-body">
+<p>Defines the <code>TriageState</code> TypedDict — the data contract for all agents. Every agent receives this dictionary, reads what it needs, and adds its output keys.</p>
+
+<pre><code>class TriageState(TypedDict):
+    session_id: str              # Unique run identifier
+    timestamp: str               # ISO timestamp of triage start
+    patient_age: int             # Demographics
+    patient_gender: str
+    vitals: dict                 # {heart_rate, systolic_bp, spo2, ...}
+    labs: dict                   # {troponin, lactate, wbc, ...}
+    symptoms_text: str           # Free text symptoms
+    chief_complaint: str         # Primary complaint
+    uploaded_files: list         # X-ray file paths
+    icd_codes: list              # Matched ICD-10 codes (Intake)
+    urgency_flag: str            # P1/P2/P3 (Intake)
+    red_flags: list              # Life-threat patterns (Intake)
+    routing_decision: dict       # Agent activation map (Router)
+    imaging_results: Optional[dict]  # X-ray findings (Imaging)
+    esi_level: int               # Final ESI 1-5 (Risk)
+    risk_confidence: float       # Model confidence (Risk)
+    similar_patients: list       # 5 neighbors (KNN)
+    knn_confidence: float        # Agreement % (KNN)
+    referral: Optional[dict]     # Hospital destination (Referral)
+    conflicts: list              # Detected contradictions (Audit)
+    requires_human_review: bool  # Safety flag (Audit)
+    agents_completed: list       # Pipeline progress tracker
+    total_latency_ms: int        # Total execution time</code></pre>
+
+<div class="info-box">
+    <strong>Design Principle:</strong> This is a type hint only — not enforced at runtime. It serves as documentation for what the final state dictionary should contain after all agents complete.
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 3. ORCHESTRATOR -->
+<h2 id="orchestrator">3. Orchestrator — Pipeline Controller</h2>
+
+<div class="file-header">
+    <span class="path">agents/graph.py</span>
+    <span class="badge">TriageOrchestrator</span>
+</div>
+<div class="file-body">
+<p>The central coordinator that runs agents in sequence with conditional routing.</p>
+
+<h4>__init__(self)</h4>
+<p>Instantiates all 9 agents. Models are loaded into memory once at startup (XGBoost, Ball Tree, K-Means, DenseNet-121, FAISS index). Subsequent patient triage calls are fast because models are already in RAM.</p>
+
+<h4>run(self, patient_input: dict) → dict</h4>
+<p>The main pipeline method. Accepts raw patient data from the UI and returns the completed state dictionary.</p>
+
+<p><strong>Execution flow:</strong></p>
+<ol>
+    <li>Initialize state with patient input + empty tracking fields</li>
+    <li><strong>Intake Agent</strong> — always runs, produces urgency_flag</li>
+    <li><strong>Router Agent</strong> — always runs, decides which agents to activate/skip</li>
+    <li><strong>Imaging Agent</strong> — only if X-ray uploaded AND router activated</li>
+    <li><strong>Risk Scoring Agent</strong> — only if vitals provided AND router activated</li>
+    <li><strong>Similar Patient Agent (KNN)</strong> — skipped for P1 patients</li>
+    <li><strong>ESI Reconciliation</strong> — if KNN 80%+ agrees on MORE urgent ESI → override XGBoost</li>
+    <li><strong>Cluster Agent (K-Means)</strong> — runs alongside KNN</li>
+    <li><strong>Referral Agent</strong> — finds nearest appropriate hospital</li>
+    <li><strong>Audit Agent</strong> — cross-validates for contradictions</li>
+    <li><strong>RAG Agent</strong> — generates treatment plan (P3 only)</li>
+</ol>
+
+<h4>ESI Reconciliation Logic</h4>
+<pre><code>if knn_agreement >= 0.8 and knn_majority < esi and abs(knn_majority - esi) == 1:
+    state['esi_level'] = knn_majority  # Override: trust KNN evidence</code></pre>
+<p><strong>Safety rule:</strong> Only overrides toward MORE urgent (lower ESI number). Never downgrades. If 4/5 historical patients with similar vitals were ESI-2 but XGBoost says ESI-3, trust the historical evidence.</p>
+
+<h4>run_agent(name, agent, state) — nested helper</h4>
+<p>Executes one agent, records latency, merges output into state via <code>state.update(out)</code>, appends execution trace for pipeline visualization.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 4. INTAKE -->
+<h2 id="intake">4. Agent 1: Intake Agent</h2>
+
+<div class="file-header">
+    <span class="path">agents/intake_agent.py</span>
+    <span class="badge">NLP + Fuzzy Matching</span>
+</div>
+<div class="file-body">
+<p>The "receptionist" — reads the patient's complaint, matches disease codes, and flags life-threatening presentations.</p>
+
+<h3>Data Structures</h3>
+
+<h4>ICD10_LOOKUP (dict, 30 entries)</h4>
+<p>Maps symptom phrases to ICD-10 codes with severity ratings:</p>
+<pre><code>'chest pain': {'code': 'R07.9', 'name': 'Chest pain, unspecified', 'severity': 3}
+'stroke':     {'code': 'I64',   'name': 'Stroke', 'severity': 4}
+'headache':   {'code': 'R51',   'name': 'Headache', 'severity': 1}</code></pre>
+<p>Severity scale: 1 = mild, 2 = moderate, 3 = serious, 4 = life-threatening.</p>
+
+<h4>RED_FLAG_PATTERNS (list, 10 regex patterns)</h4>
+<pre><code>r'crushing chest pain'
+r'unresponsive|unconscious'
+r'cardiac arrest'
+r'severe bleeding|hemorrhag'
+r'anaphyla'
+r'stroke|facial droop|slurred speech'
+r'seizure.*first time'
+r'suicide|self.harm'
+r'overdose'
+r'not breathing|apnea'</code></pre>
+<p>Any match → automatic P1 (life-threatening), regardless of vitals.</p>
+
+<h3>Functions</h3>
+
+<h4>process(self, state) → dict</h4>
+<p>Combines <code>chief_complaint</code> + <code>symptoms_text</code> into lowercase string, then runs three sub-tasks:</p>
+<ol>
+    <li><code>_match_icd_codes()</code> — disease code matching</li>
+    <li><code>_check_text_red_flags()</code> — emergency pattern detection</li>
+    <li><code>_check_vital_red_flags()</code> — extreme vital thresholds</li>
+</ol>
+<p><strong>Urgency assignment:</strong> Red flags → P1 | Any ICD severity ≥ 3 → P2 | Otherwise → P3</p>
+
+<h4>_match_icd_codes(self, text) → list</h4>
+<p>Two matching strategies:</p>
+<table>
+    <tr><th>Method</th><th>How it works</th><th>Example</th></tr>
+    <tr><td>Exact substring</td><td><code>if term in text</code></td><td>"chest pain" found in "crushing chest pain" → 100% confidence</td></tr>
+    <tr><td>Fuzzy (RapidFuzz)</td><td>Sliding 3-word window, <code>partial_ratio > 85</code></td><td>"chst pain" → matches "chest pain" at 88%</td></tr>
+</table>
+<p>Deduplicates by ICD code, sorts by severity (highest first).</p>
+
+<h4>_check_text_red_flags(self, text) → list</h4>
+<p>Scans text against 10 pre-compiled regex patterns. Returns list of matched patterns (e.g., <code>"TEXT: crushing chest pain"</code>).</p>
+
+<h4>_check_vital_red_flags(self, vitals) → list</h4>
+<p>Checks absolute danger thresholds:</p>
+<table>
+    <tr><th>Vital</th><th>Critical Threshold</th><th>Clinical Meaning</th></tr>
+    <tr><td>SpO2</td><td>&lt; 88%</td><td>Severe hypoxia — brain damage imminent</td></tr>
+    <tr><td>Heart Rate</td><td>&gt; 180 or &lt; 35</td><td>Lethal arrhythmia risk</td></tr>
+    <tr><td>Systolic BP</td><td>&gt; 200 or &lt; 70</td><td>Hypertensive emergency or shock</td></tr>
+    <tr><td>Temperature</td><td>&gt; 40.5 or &lt; 32</td><td>Hyperthermia/hypothermia</td></tr>
+    <tr><td>Respiratory Rate</td><td>&gt; 35 or &lt; 8</td><td>Respiratory failure</td></tr>
+</table>
+
+<h4>_validate_vitals(self, vitals) → bool</h4>
+<p>Checks if values are physiologically <em>possible</em> (not just dangerous). HR=500 or SpO2=150 are data entry errors, not real values. Returns False if any value is outside biological limits.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 5. ROUTER -->
+<h2 id="router">5. Agent 2: Router Agent</h2>
+
+<div class="file-header">
+    <span class="path">agents/router_agent.py</span>
+    <span class="badge">Conditional Routing</span>
+</div>
+<div class="file-body">
+<p>Decides which agents to activate or skip based on patient urgency. Optimizes for speed when seconds count.</p>
+
+<h4>process(self, state) → dict</h4>
+
+<table>
+    <tr><th>Urgency</th><th>Mode</th><th>Agents Activated</th><th>Agents Skipped</th><th>Rationale</th></tr>
+    <tr><td>P1</td><td>Fast-track</td><td>Imaging, Risk, Referral, Audit</td><td>KNN, RAG</td><td>Every second counts. ESI-1 can't be upgraded by KNN.</td></tr>
+    <tr><td>P2</td><td>Urgent</td><td>Imaging, Risk, KNN, Referral, Audit</td><td>RAG</td><td>Need validation but skip slow LLM generation.</td></tr>
+    <tr><td>P3</td><td>Standard</td><td>ALL agents</td><td>None</td><td>Patient stable. Maximize diagnostic information.</td></tr>
+</table>
+
+<p>Also checks <code>has_imaging</code> — Imaging Agent only activates if user uploaded an X-ray file.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 6. RISK -->
+<h2 id="risk">6. Agent 3: Risk Scoring Agent — XGBoost</h2>
+
+<div class="file-header">
+    <span class="path">agents/risk_scoring_agent.py</span>
+    <span class="badge">XGBoost 5-Class Classifier</span>
+</div>
+<div class="file-body">
+
+<h3>Model Details</h3>
+<table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Algorithm</td><td>XGBoost (Gradient Boosted Trees)</td></tr>
+    <tr><td>Trees</td><td>300 estimators, max_depth=6</td></tr>
+    <tr><td>Classes</td><td>5 (ESI 1–5)</td></tr>
+    <tr><td>Features</td><td>23 (18 raw + 5 derived)</td></tr>
+    <tr><td>Training samples</td><td>69,787 (80% of 87,234)</td></tr>
+    <tr><td>Test accuracy</td><td>89.97%</td></tr>
+    <tr><td>Weighted F1</td><td>87.54%</td></tr>
+</table>
+
+<h3>Loaded Files</h3>
+<table>
+    <tr><th>File</th><th>Contents</th><th>Purpose</th></tr>
+    <tr><td><code>risk_scoring_xgboost.json</code></td><td>300 decision trees</td><td>The trained model (splits, thresholds, leaf values)</td></tr>
+    <tr><td><code>risk_features.pkl</code></td><td>List of 23 feature names</td><td>Maps importance indices to human-readable names</td></tr>
+    <tr><td><code>risk_model_metadata.json</code></td><td>Accuracy, F1, class mapping</td><td>Documentation + validation</td></tr>
+</table>
+
+<h3>Functions</h3>
+
+<h4>process(self, state) → dict</h4>
+<ol>
+    <li>Extract vitals + labs + age + gender from state</li>
+    <li>Build 23-feature array via <code>_build_features()</code></li>
+    <li><code>model.predict_proba(X)</code> → [P(ESI-1), P(ESI-2), ..., P(ESI-5)]</li>
+    <li>Pick highest probability class → add 1 → ESI level</li>
+    <li>Apply 4 safety rules via <code>_apply_context_adjustment()</code></li>
+    <li>Get top 8 feature importances for explainability</li>
+</ol>
+
+<h4>_build_features(self, vitals, labs, age, gender) → list[23]</h4>
+<table>
+    <tr><th>#</th><th>Features</th><th>Source</th></tr>
+    <tr><td>1–7</td><td>SBP, DBP, HR, RR, Temp, SpO2, Pain</td><td>Vital signs</td></tr>
+    <tr><td>8–18</td><td>WBC, Hgb, Plt, Na, K, Cr, Glu, Trop, BNP, Lac, INR</td><td>Lab values</td></tr>
+    <tr><td>19–20</td><td>Age, Sex (1=M, 0=F)</td><td>Demographics</td></tr>
+    <tr><td>21</td><td>Shock Index = HR ÷ SBP</td><td>Derived (&gt;1.0 = shock)</td></tr>
+    <tr><td>22</td><td>Pulse Pressure = SBP − DBP</td><td>Derived (narrow = heart failure)</td></tr>
+    <tr><td>23</td><td>MAP = DBP + (PP ÷ 3)</td><td>Derived (Mean Arterial Pressure)</td></tr>
+</table>
+
+<h4>_apply_context_adjustment(self, esi, confidence, state) → (esi, confidence)</h4>
+<p>Four safety rules that override the model when clinical context contradicts its prediction:</p>
+
+<table>
+    <tr><th>Rule</th><th>Condition</th><th>Action</th><th>Rationale</th></tr>
+    <tr><td>1. Anti-Overtriage</td><td>P3 + normal vitals + low-severity ICD + ESI ≤ 3</td><td>Bump to ESI-4</td><td>Model too aggressive for minor complaints</td></tr>
+    <tr><td>2. Anti-Undertriage</td><td>P1 + red flags + ESI ≥ 2</td><td>Force ESI-1 (abnormal vitals) or ESI-2 (normal vitals)</td><td>Red flag text demands critical response</td></tr>
+    <tr><td>3. Imaging Override</td><td>Imaging severity ≥ 3 + ESI ≥ 4</td><td>Force ESI-3 minimum</td><td>Severe X-ray finding contradicts low ESI</td></tr>
+    <tr><td>4. ICD Guard</td><td>P2 + ICD severity ≥ 3 + ESI ≥ 4</td><td>Force ESI-3 minimum</td><td>High-severity disease should never be ESI-4/5</td></tr>
+</table>
+
+<h4>_vitals_are_normal(self, vitals) → bool</h4>
+<p>Returns True if ALL vitals within: HR 60–100, SBP 90–160, SpO2 ≥ 95, RR 12–20, Temp 36.5–37.5. Used by Rules 1 and 2.</p>
+
+<h4>_get_top_features(self, vitals, labs, age) → list</h4>
+<p>Returns top 8 globally important features from <code>model.feature_importances_</code> for dashboard visualization.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 7. KNN -->
+<h2 id="knn">7. Agent 4: Similar Patient Agent — KNN</h2>
+
+<div class="file-header">
+    <span class="path">agents/similar_patient_agent.py</span>
+    <span class="badge">KNN (k=5, Ball Tree)</span>
+</div>
+<div class="file-body">
+
+<p>Finds the 5 most similar historical patients from 81,742 records. Provides evidence: "4/5 patients like this were ESI-2."</p>
+
+<h3>Index Construction</h3>
+
+<h4>_build_index(self, dataset_path)</h4>
+<ol>
+    <li>Load <code>data/esi_dataset.csv</code></li>
+    <li>Drop rows missing SBP, HR, SpO2, or ESI label</li>
+    <li>Fill remaining NaN with column median</li>
+    <li><strong>StandardScaler</strong> — normalize all 14 features to mean=0, std=1</li>
+    <li>Build <strong>Ball Tree</strong> — <code>NearestNeighbors(n_neighbors=5, metric='euclidean', algorithm='ball_tree')</code></li>
+</ol>
+
+<div class="info-box">
+    <strong>Why StandardScaler?</strong> Heart rate ranges 40–200, SpO2 ranges 70–100. Without normalization, HR would dominate distance calculations purely due to its larger numeric range. Scaling ensures all features contribute equally.
+</div>
+
+<div class="info-box">
+    <strong>Why Ball Tree?</strong> Brute-force KNN compares the query to all 81,742 patients (O(n)). Ball Tree organizes data hierarchically, enabling O(log n) neighbor search — approximately 100× faster for this dataset size.
+</div>
+
+<h3>14 Features Used</h3>
+<pre><code>systolic_bp, diastolic_bp, heart_rate, respiratory_rate,
+temperature, spo2, pain_score, age,
+wbc, hemoglobin, platelet_count, creatinine, troponin, lactate</code></pre>
+<p>No derived features (shock index, MAP) — they would double-count information already present in raw values and increase dimensionality without adding discrimination power for neighbor search.</p>
+
+<h3>Functions</h3>
+
+<h4>process(self, state) → dict</h4>
+<ol>
+    <li>Build 14-value query from patient's vitals/labs/age</li>
+    <li>Scale using the SAME fitted scaler (critical for correct distances)</li>
+    <li><code>knn.kneighbors(query_scaled)</code> → returns 5 indices + distances</li>
+    <li>Look up each neighbor's ESI, complaint, encounter ID</li>
+    <li>Compute similarity = <code>1 / (1 + distance)</code></li>
+    <li>Majority vote: count ESI levels, find most common</li>
+</ol>
+<p>Returns: list of 5 similar patients, evidence summary, agreement percentage.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 8. CLUSTER -->
+<h2 id="cluster">8. Agent 5: Cluster Agent — K-Means</h2>
+
+<div class="file-header">
+    <span class="path">agents/cluster_agent.py</span>
+    <span class="badge">K-Means (K=5)</span>
+</div>
+<div class="file-body">
+
+<p>Assigns patients to one of 5 learned clinical profiles and detects outliers.</p>
+
+<h3>The 5 Clusters</h3>
+<table>
+    <tr><th>ID</th><th>Name</th><th>Size</th><th>Dominant ESI</th><th>Key Signature</th></tr>
+    <tr><td>0</td><td>Sepsis / Inflammatory</td><td>8,920</td><td>ESI-2</td><td>High WBC, elevated lactate, fever</td></tr>
+    <tr><td>1</td><td>Low Acuity</td><td>27,618</td><td>ESI-4</td><td>All vitals near-normal</td></tr>
+    <tr><td>2</td><td>Moderate / Urgent</td><td>36,399</td><td>ESI-3</td><td>Mildly abnormal vitals</td></tr>
+    <tr><td>3</td><td>Respiratory Distress</td><td>8,526</td><td>ESI-2</td><td>Low SpO2, elevated RR</td></tr>
+    <tr><td>4</td><td>Cardiac Critical</td><td>279</td><td>ESI-1</td><td>Extreme HR, low BP, high troponin</td></tr>
+</table>
+
+<h3>Functions</h3>
+
+<h4>process(self, state) → dict</h4>
+<ol>
+    <li>Build 14-feature query (same as KNN)</li>
+    <li>Scale using saved scaler</li>
+    <li><code>kmeans.predict()</code> → cluster ID (0–4)</li>
+    <li><code>kmeans.transform()</code> → distance to each of 5 centroids</li>
+    <li>If distance to assigned centroid &gt; 5.05 → mark as <strong>outlier</strong></li>
+    <li>Look up cluster profile (name, description, mean vitals)</li>
+    <li>Generate clinical insight narrative</li>
+</ol>
+
+<h4>_generate_insight(self, query, profile, is_outlier) → str</h4>
+<p>Compares patient's values to cluster means. For each feature:</p>
+<ul>
+    <li>Is patient within 25% of cluster mean? (they match)</li>
+    <li>Is cluster mean abnormal? (clinically significant)</li>
+    <li>If BOTH → add to matching traits</li>
+</ul>
+<p>Example: <em>"This patient's vitals/labs match the Cardiac Critical cluster. Typical pattern: high HR (142 bpm), low BP (78 mmHg), elevated troponin (2.30). ⚠ Patient is an OUTLIER."</em></p>
+
+<div class="info-box">
+    <strong>Outlier threshold = 5.05</strong> (mean + 2σ of all training distances). Only ~5% of training patients exceeded this threshold. An outlier means the patient is unusually extreme compared to typical cluster members — warranting extra attention.
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 9. IMAGING -->
+<h2 id="imaging">9. Agent 6: Imaging Agent — DenseNet-121</h2>
+
+<div class="file-header">
+    <span class="path">agents/imaging_agent.py</span>
+    <span class="badge">Deep Learning + Explainability</span>
+</div>
+<div class="file-body">
+
+<h3>Model Details</h3>
+<table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Architecture</td><td>DenseNet-121 (121-layer CNN)</td></tr>
+    <tr><td>Weights</td><td>densenet121-res224-chex (pre-trained)</td></tr>
+    <tr><td>Training Data</td><td>CheXpert — 224,316 chest X-rays (Stanford)</td></tr>
+    <tr><td>Published AUC</td><td>0.86 (mean across pathologies)</td></tr>
+    <tr><td>Pathologies</td><td>18 conditions detected simultaneously</td></tr>
+    <tr><td>Input</td><td>224×224 single-channel grayscale</td></tr>
+</table>
+
+<div class="info-box success">
+    <strong>No custom training required.</strong> This model is pre-trained by Stanford researchers. We load it directly via the <code>torchxrayvision</code> library and add our custom preprocessing (CLAHE) and post-processing (severity mapping + GradCAM).
+</div>
+
+<h3>Pipeline: Raw Image → Clinical Finding</h3>
+<pre><code>Load Image → Grayscale → CLAHE Enhancement → Normalize [-1024, 1024]
+→ Center Crop → Resize 224×224 → DenseNet-121 → 18 Pathology Scores
+→ Threshold (>0.3) → Severity Mapping → GradCAM Heatmap → Structured Output</code></pre>
+
+<h3>Functions</h3>
+
+<h4>preprocess_clahe(self, img_array) → ndarray</h4>
+<p><strong>CLAHE</strong> = Contrast Limited Adaptive Histogram Equalization. Divides image into 8×8 grid, equalizes contrast locally in each tile. <code>clipLimit=2.0</code> prevents over-amplification of noise.</p>
+<p><strong>Why:</strong> X-rays from cheap/portable machines have inconsistent contrast. CLAHE makes subtle findings visible without over-processing.</p>
+
+<h4>analyze(self, img_path) → dict</h4>
+<p>Full inference pipeline for one image. Returns findings, overall severity score (0–4), GradCAM path, and clinical summary.</p>
+
+<h4>_parse_findings(self, output_tensor, threshold=0.3) → dict</h4>
+<p>Filters 18 pathology scores. Only keeps those above 30% confidence. Maps each to severity (low/moderate/severe/critical). Computes weighted average severity score. Generates clinical summary text.</p>
+
+<h4>_generate_gradcam(self, img_tensor, original_img, target_index, img_path) → str</h4>
+<p><strong>GradCAM</strong> (Gradient-weighted Class Activation Mapping) shows WHERE on the image the model focused. Targets the last convolutional layer (<code>denseblock4.denselayer16.conv2</code>). Produces a heatmap overlay: red = high attention, blue = low attention.</p>
+<p><strong>Clinical value:</strong> If model says "Pneumothorax" but highlights the shoulder, doctor knows it's wrong. If it highlights the correct lung apex, doctor trusts it.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 10. REFERRAL -->
+<h2 id="referral">10. Agent 7: Referral Agent — A* Search</h2>
+
+<div class="file-header">
+    <span class="path">agents/referral_agent.py</span>
+    <span class="badge">A* + Haversine</span>
+</div>
+<div class="file-body">
+
+<p>Finds the nearest hospital with required specialty using geographic A* search.</p>
+
+<h3>Hospital Database</h3>
+<p><strong>data/hospitals.json</strong> — 11 real Islamabad hospitals with GPS coordinates, specialties, phone numbers, addresses, and current occupancy levels.</p>
+
+<h3>Functions</h3>
+
+<h4>haversine(lat1, lon1, lat2, lon2) → float (km)</h4>
+<p>Great-circle distance between two GPS coordinates using the Haversine formula. Accounts for Earth's curvature (R = 6,371 km).</p>
+
+<h4>process(self, state) → dict</h4>
+<ul>
+    <li><strong>ESI 4–5:</strong> Return "stay at clinic" — no referral needed</li>
+    <li><strong>ESI 1–3:</strong> Determine required specialties → filter eligible hospitals → A* search → return best + alternative</li>
+</ul>
+
+<h4>_determine_required_specialties(self, esi_level, icd_codes) → set</h4>
+<p>Combines ESI-based requirements with ICD-code intelligence:</p>
+<ul>
+    <li>ICD codes starting with 'I' (cardiac) → add Cardiology + Cardiac_Cath</li>
+    <li>ICD codes starting with 'G' or 'I64' (neuro) → add Neurology</li>
+    <li>ICD codes starting with 'J' (respiratory) → add Pulmonology</li>
+    <li>ICD codes starting with 'S'/'T14' (trauma) → add Trauma + General_Surgery</li>
+</ul>
+
+<h4>_astar_search(self, eligible) → list</h4>
+<p>A* algorithm implementation:</p>
+<table>
+    <tr><th>Component</th><th>Value</th><th>Explanation</th></tr>
+    <tr><td>g(n)</td><td>Haversine distance (km)</td><td>Actual cost from clinic to hospital</td></tr>
+    <tr><td>h(n)</td><td>0</td><td>Single-hop graph, heuristic unnecessary but keeps A* admissible</td></tr>
+    <tr><td>Congestion penalty</td><td>+5 km if occupancy &gt; 80%</td><td>Prefer hospitals with available capacity</td></tr>
+    <tr><td>Result</td><td>Top 3 hospitals by f_score</td><td>Primary + backup options</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 11. AUDIT -->
+<h2 id="audit">11. Agent 8: Audit Agent — Safety Inspector</h2>
+
+<div class="file-header">
+    <span class="path">agents/audit_agent.py</span>
+    <span class="badge">Cross-Validation</span>
+</div>
+<div class="file-body">
+
+<p>Cross-validates all agent outputs to detect contradictions and flag cases requiring human review.</p>
+
+<h3>5 Safety Checks</h3>
+
+<table>
+    <tr><th>#</th><th>Check</th><th>Condition</th><th>Action</th></tr>
+    <tr><td>1</td><td>ESI vs Urgency</td><td>ESI ≤ 2 but Intake flagged P3 (or vice versa)</td><td>Flag HIGH severity conflict</td></tr>
+    <tr><td>2</td><td>KNN vs XGBoost</td><td>Disagree by ≥ 2 ESI levels</td><td>Flag HIGH + require human review</td></tr>
+    <tr><td>3</td><td>Low Confidence</td><td>Risk confidence &lt; 50%</td><td>Flag MEDIUM + require human review</td></tr>
+    <tr><td>4</td><td>Red Flags + Low ESI</td><td>Red flags present but ESI ≥ 3</td><td>Flag HIGH + require human review</td></tr>
+    <tr><td>5</td><td>Referral Mismatch</td><td>ESI ≤ 2 but patient kept at clinic</td><td>Flag HIGH + require human review</td></tr>
+</table>
+
+<p><strong>Output:</strong> <code>conflicts[]</code> (list of detected issues) + <code>requires_human_review</code> (boolean)</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 12. RAG -->
+<h2 id="rag">12. Agent 9: RAG Agent — FAISS + Gemini</h2>
+
+<div class="file-header">
+    <span class="path">agents/rag_agent.py</span>
+    <span class="badge">Retrieval-Augmented Generation</span>
+</div>
+<div class="file-body">
+
+<p>Retrieves relevant clinical guidelines via semantic search, then uses an LLM to generate a personalized treatment recommendation.</p>
+
+<h3>Pipeline</h3>
+<pre><code>Patient State → Build Query → Embed via Gemini API → FAISS Cosine Search
+→ Top 3 Guidelines Retrieved → Gemini Prompt (Patient + Guidelines)
+→ Structured Recommendation (Actions, Meds, Investigations, Disposition)</code></pre>
+
+<h3>Components</h3>
+<table>
+    <tr><th>Component</th><th>Technology</th><th>Details</th></tr>
+    <tr><td>Embedding</td><td>gemini-embedding-001</td><td>768-dimensional vectors</td></tr>
+    <tr><td>Vector Index</td><td>FAISS IndexFlatIP</td><td>Flat inner-product (cosine after L2 norm)</td></tr>
+    <tr><td>Generation</td><td>Gemini 2.0 Flash</td><td>Fast LLM for structured output</td></tr>
+    <tr><td>Knowledge Base</td><td>clinical_guidelines.json</td><td>~20 evidence-based protocols</td></tr>
+    <tr><td>Cache</td><td>rag_embeddings_cache.npy</td><td>Avoids re-embedding on restart</td></tr>
+</table>
+
+<h3>Functions</h3>
+
+<h4>_build_index(self)</h4>
+<p>Embeds all guidelines at startup. Checks for cached embeddings first (skips API calls if cache exists). Builds FAISS index with L2-normalized vectors for cosine similarity.</p>
+
+<h4>_build_query(self, state) → str</h4>
+<p>Constructs a rich search query combining: chief complaint + top ICD names + ESI level + imaging findings + red flag indicator.</p>
+
+<h4>_retrieve(self, query, state, top_k=3) → list</h4>
+<p>Embeds query via Gemini API → FAISS search → returns 3 most semantically similar guidelines. Falls back to keyword matching if API unavailable.</p>
+
+<h4>_generate_recommendation(self, state, retrieved) → dict</h4>
+<p>Sends structured prompt to Gemini with patient summary + retrieved guidelines. Requests: SUMMARY, IMMEDIATE ACTIONS, MEDICATIONS (with doses), INVESTIGATIONS, DISPOSITION, CAUTION.</p>
+
+<h4>_keyword_fallback(self, state, top_k=3) → list</h4>
+<p>Non-ML fallback when API is unavailable. Scores guidelines by ICD code overlap (+10), ESI range match (+5), condition keyword match (+8). Returns top 3 by score.</p>
+
+<h4>_parse_llm_response(self, text, retrieved) → dict</h4>
+<p>Parses Gemini's text into structured sections by detecting headers (SUMMARY:, MEDICATIONS:, etc.) and collecting lines into appropriate lists.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 13. TREND -->
+<h2 id="trend">13. Agent 10: Trend Agent — Continuous Monitoring</h2>
+
+<div class="file-header">
+    <span class="path">agents/trend_agent.py</span>
+    <span class="badge">Linear Regression + SQLite</span>
+</div>
+<div class="file-body">
+
+<p>Post-admission monitoring agent. Tracks vital signs over time, fits Linear Regression to detect deterioration trends, and predicts future values.</p>
+
+<h3>Database Schema (SQLite)</h3>
+<table>
+    <tr><th>Table</th><th>Purpose</th><th>Key Columns</th></tr>
+    <tr><td>patients</td><td>Registered monitoring patients</td><td>patient_id, name, initial_esi, current_esi, status</td></tr>
+    <tr><td>readings</td><td>Timestamped vital recordings</td><td>patient_id, timestamp, heart_rate, systolic_bp, spo2, ...</td></tr>
+    <tr><td>alerts</td><td>Generated warnings</td><td>patient_id, level, message, acknowledged</td></tr>
+</table>
+
+<h3>Core Analysis Engine</h3>
+
+<h4>analyze(self, patient_id) → dict</h4>
+<p>The main analysis function. Requires ≥ 3 readings.</p>
+<ol>
+    <li>Fetch all readings from SQLite</li>
+    <li>Extract time-series arrays (HR, SBP, DBP, SpO2, RR, Temp)</li>
+    <li>Fit Linear Regression on each vital independently</li>
+    <li>Compute Shock Index (HR/SBP) series and fit trend</li>
+    <li>Determine alert level from slopes + absolute values</li>
+    <li>Suggest ESI adjustment if critical</li>
+    <li>Store alert in database if WARNING/CRITICAL</li>
+</ol>
+
+<h4>_fit_trend(self, X_time, values, n) → dict</h4>
+<p>Fits one Linear Regression model on a single vital's time series:</p>
+<pre><code>model = LinearRegression()
+model.fit(X_time, values)
+
+slope_per_hour = slope × 2        # 2 readings/hour (30-min intervals)
+predicted_next = model.predict(n)  # 30-min prediction
+trend_line = model.predict(X_time) # for chart visualization</code></pre>
+
+<p><strong>Returns:</strong> slope, slope_per_hour, r², predicted values (30 + 60 min), trend line, direction (rising/falling/stable).</p>
+
+<h4>_compute_alert(self, hr, sbp, spo2, rr, temp, si, latest) → (level, messages)</h4>
+<p>Threshold-based alerting from trend slopes:</p>
+
+<table>
+    <tr><th>Vital</th><th>WARNING</th><th>CRITICAL</th></tr>
+    <tr><td>BP slope</td><td>&lt; −4 mmHg/hr</td><td>&lt; −8 mmHg/hr</td></tr>
+    <tr><td>HR slope</td><td>&gt; +5 bpm/hr</td><td>&gt; +10 bpm/hr</td></tr>
+    <tr><td>SpO2 slope</td><td>&lt; −1.5 %/hr</td><td>&lt; −3 %/hr</td></tr>
+    <tr><td>Shock Index slope</td><td>&gt; +0.08/hr</td><td>&gt; +0.15/hr</td></tr>
+    <tr><td>RR slope</td><td>&gt; +6/hr</td><td>—</td></tr>
+    <tr><td>Temp slope</td><td>&gt; +0.8°C/hr</td><td>—</td></tr>
+</table>
+
+<p><strong>Absolute checks (regardless of trend):</strong> BP &lt; 90, SpO2 &lt; 90, HR &gt; 140</p>
+
+<p><strong>Alert levels:</strong> Severity score ≥ 4 → CRITICAL | ≥ 2 → WARNING | ≥ 1 → CAUTION | 0 → STABLE</p>
+
+<h4>_suggest_esi_adjustment(self, alert_level, patient) → dict|None</h4>
+<ul>
+    <li>CRITICAL + ESI &gt; 2 → Recommend UPGRADE (e.g., ESI-3 → ESI-2)</li>
+    <li>WARNING + ESI &gt; 2 → Recommend REVIEW</li>
+    <li>STABLE + ESI ≤ 2 → Consider DOWNGRADE</li>
+</ul>
+<p>Recommendation only — does not modify database. Requires physician approval.</p>
+
+<h3>Simulation Functions (Demo Only)</h3>
+
+<h4>simulate_deterioration(self, patient_id, scenario)</h4>
+<p>Adds 5 worsening readings from last recorded values. Three scenarios:</p>
+<table>
+    <tr><th>Scenario</th><th>HR Deltas</th><th>SBP Deltas</th><th>Key Signature</th></tr>
+    <tr><td>cardiac_decompensation</td><td>+8, +14, +20, +28, +35</td><td>−5, −10, −16, −22, −30</td><td>Heart failure: HR↑↑ + BP↓↓</td></tr>
+    <tr><td>septic_shock</td><td>+4, +7, +9, +12, +15</td><td>−3, −7, −12, −18, −25</td><td>Infection: Temp↑ + gradual decline</td></tr>
+    <tr><td>respiratory_failure</td><td>+3, +5, +8, +10, +14</td><td>−1, −2, −4, −6, −10</td><td>Lung failure: SpO2↓↓ + RR↑↑</td></tr>
+</table>
+<p>Random noise (±1 HR, ±2 BP, ±0.5 SpO2) added to each reading for realism.</p>
+
+<h4>simulate_recovery(self, patient_id)</h4>
+<p>Adds 5 improving readings using <code>np.linspace</code> to smoothly interpolate from current (bad) values toward normal targets.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 14. TRAINING -->
+<h2 id="training">14. Model Training Scripts</h2>
+
+<div class="file-header">
+    <span class="path">models/training/train_kmeans.py</span>
+    <span class="badge">K-Means Training</span>
+</div>
+<div class="file-body">
+<p>Run once to produce <code>kmeans_model.pkl</code> + <code>kmeans_profiles.json</code>.</p>
+<pre><code># Pipeline:
+1. Load esi_dataset.csv → 81,742 patients
+2. Extract 14 features (same as KNN)
+3. StandardScaler → normalize to mean=0, std=1
+4. KMeans(n_clusters=5, n_init=10, max_iter=300, random_state=42)
+5. Build cluster profiles: means, ESI distribution, auto-name
+6. Compute outlier threshold = mean(distances) + 2×std(distances) = 5.05
+7. Save: kmeans_model.pkl (model + scaler + threshold), kmeans_profiles.json</code></pre>
+</div>
+
+<div class="file-header">
+    <span class="path">models/training/train_xgboost_risk.py (executed, then deleted)</span>
+    <span class="badge">XGBoost Training</span>
+</div>
+<div class="file-body">
+<p>Produced the 3 weight files. Training script no longer in repo (weights preserved).</p>
+<pre><code># Pipeline:
+1. Load esi_dataset.csv → 87,234 rows
+2. Engineer 23 features (18 raw + 5 derived)
+3. Target: esi_level − 1 (convert 1–5 → classes 0–4)
+4. Train/test split: 80/20, stratified
+5. XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1)
+6. Evaluate: 89.97% accuracy, 87.54% F1
+7. Save: risk_scoring_xgboost.json, risk_features.pkl, risk_model_metadata.json</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 15. UI -->
+<h2 id="ui">15. Dashboard — Streamlit Application</h2>
+
+<div class="file-header">
+    <span class="path">app.py</span>
+    <span class="badge">Streamlit + Plotly</span>
+</div>
+<div class="file-body">
+
+<h3>Tab 1: Triage</h3>
+<p>Patient input form (sidebar with Quick-Fill presets) → calls <code>TriageOrchestrator.run()</code> → displays:</p>
+<ul>
+    <li>ESI badge with color coding</li>
+    <li>ICD-10 codes table</li>
+    <li>Red flags list</li>
+    <li>Feature importance bar chart</li>
+    <li>KNN similar patients table</li>
+    <li>K-Means cluster profile card</li>
+    <li>Imaging results + GradCAM image</li>
+    <li>Referral map with hospital markers</li>
+    <li>Audit conflicts panel</li>
+    <li>RAG treatment recommendation</li>
+    <li>Agent pipeline execution visualization</li>
+</ul>
+
+<h3>Tab 2: Monitor</h3>
+<p>Continuous patient monitoring dashboard:</p>
+<ul>
+    <li>Patient list (admitted from triage)</li>
+    <li>Simulation controls (Sim Deterioration, Sim Recovery, Reset Data, Refresh)</li>
+    <li>Alert banner (STABLE/CAUTION/WARNING/CRITICAL)</li>
+    <li>Trend statistics cards (slope per hour)</li>
+    <li>4 Plotly charts: Heart Rate, Blood Pressure, SpO2, Shock Index</li>
+    <li>Each chart shows: actual readings (cyan), Linear Regression trend (dashed), predictions (red stars), danger thresholds (dotted)</li>
+    <li>ESI upgrade recommendation banner</li>
+</ul>
+
+<h3>Quick-Fill Presets</h3>
+<p>6 pre-configured patient profiles for instant demo: Cardiac Critical STEMI, Sepsis/Inflammatory, Moderate/Urgent Pneumonia, Low Acuity Ankle Sprain, Respiratory Distress COPD, Non-Urgent Sore Throat.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ 16. UTILITIES -->
+<h2 id="utilities">16. Utility &amp; Test Files</h2>
+
+<div class="file-header">
+    <span class="path">main.py</span>
+    <span class="badge">Development test</span>
+</div>
+<div class="file-body">
+<p>Early development file containing a standalone copy of the Imaging Agent for isolated testing. Includes a <code>__main__</code> block that loads a test X-ray and prints results. Not used by the production app.</p>
+</div>
+
+<div class="file-header">
+    <span class="path">starter.py</span>
+    <span class="badge">Model verification</span>
+</div>
+<div class="file-body">
+<p>Simplest possible test: loads DenseNet-121, prints 18 pathology names, runs inference on dummy + real input. Verifies PyTorch + torchxrayvision installation works correctly.</p>
+</div>
+
+<div class="file-header">
+    <span class="path">evaluate.py</span>
+    <span class="badge">Evaluation framework</span>
+</div>
+<div class="file-body">
+<p>Framework for evaluating DenseNet-121 accuracy. Contains <code>evaluate_model()</code> function (manual eval with labeled images → AUC-ROC) and <code>full_evaluation_on_nih()</code> (batch eval on NIH dataset). Requires external dataset download.</p>
+</div>
+
+<div class="file-header">
+    <span class="path">test_patient.py</span>
+    <span class="badge">Integration test</span>
+</div>
+<div class="file-body">
+<p>Quick integration test. Instantiates <code>TriageOrchestrator</code>, runs a sample patient through the full pipeline, prints formatted report.</p>
+</div>
+
+<div class="file-header">
+    <span class="path">build_ppt.py</span>
+    <span class="badge">Presentation generator</span>
+</div>
+<div class="file-body">
+<p>Generates a 12-slide PowerPoint (presentation.pptx) using python-pptx. Dark navy theme, speaker notes with timing cues for a 10-minute jury demo.</p>
+</div>
+
+<div class="file-header">
+    <span class="path">.streamlit/</span>
+    <span class="badge">Configuration</span>
+</div>
+<div class="file-body">
+<p>Streamlit configuration directory. Contains theme settings (dark mode, accent colors).</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ SUMMARY -->
+<div class="page-break"></div>
+<h2>Summary of Models &amp; Algorithms</h2>
+
+<table>
+    <tr><th>Model/Algorithm</th><th>Used In</th><th>Input</th><th>Output</th><th>Trained By Us?</th></tr>
+    <tr><td>XGBoost (5-class)</td><td>Risk Scoring Agent</td><td>23 features</td><td>ESI 1–5 + confidence</td><td>Yes (81K patients)</td></tr>
+    <tr><td>KNN (Ball Tree)</td><td>Similar Patient Agent</td><td>14 features</td><td>5 nearest neighbors</td><td>Yes (index built at runtime)</td></tr>
+    <tr><td>K-Means (K=5)</td><td>Cluster Agent</td><td>14 features</td><td>Cluster ID + outlier flag</td><td>Yes (81K patients)</td></tr>
+    <tr><td>Linear Regression</td><td>Trend Agent</td><td>Time-series vitals</td><td>Slope + 30-min prediction</td><td>Yes (fitted per-patient at runtime)</td></tr>
+    <tr><td>DenseNet-121</td><td>Imaging Agent</td><td>224×224 X-ray</td><td>18 pathology probabilities</td><td>No (pre-trained on CheXpert)</td></tr>
+    <tr><td>FAISS + Embeddings</td><td>RAG Agent</td><td>768-dim vectors</td><td>Top-k similar guidelines</td><td>No (Gemini embedding API)</td></tr>
+    <tr><td>RapidFuzz</td><td>Intake Agent</td><td>Text chunks</td><td>ICD-10 codes (>85% match)</td><td>No (string similarity library)</td></tr>
+    <tr><td>A* Search</td><td>Referral Agent</td><td>GPS coordinates</td><td>Nearest hospital path</td><td>N/A (algorithm, not model)</td></tr>
+    <tr><td>Haversine</td><td>Referral Agent</td><td>Lat/lng pairs</td><td>Distance in km</td><td>N/A (mathematical formula)</td></tr>
+    <tr><td>Gemini 2.0 Flash</td><td>RAG Agent</td><td>Patient + guidelines prompt</td><td>Treatment recommendation</td><td>No (Google API)</td></tr>
+</table>
+
+<div style="text-align: center; margin-top: 4rem; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border);">
+    <p>Agentic Clinical Intelligence Partner — Technical Documentation</p>
+    <p>Generated May 2026</p>
+</div>
+
+</div>
+</body>
+</html>

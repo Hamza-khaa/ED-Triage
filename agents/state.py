@@ -1,0 +1,33 @@
+from typing import TypedDict, Optional
+
+class TriageState(TypedDict):
+    session_id: str
+    timestamp: str
+    patient_age: int
+    patient_gender: str
+    patient_chronic_conditions: list
+    vitals: dict
+    symptoms_text: str
+    chief_complaint: str
+    uploaded_files: list
+    labs: dict
+    icd_codes: list
+    urgency_flag: str
+    red_flags: list
+    vitals_validated: bool
+    routing_decision: dict
+    imaging_results: Optional[dict]
+    similar_patients: list
+    evidence_summary: str
+    knn_confidence: float
+    esi_level: int
+    risk_confidence: float
+    risk_color: str
+    risk_explanation: str
+    feature_importances: list
+    referral: Optional[dict]
+    conflicts: list
+    requires_human_review: bool
+    audit_log: dict
+    agents_completed: list
+    total_latency_ms: int

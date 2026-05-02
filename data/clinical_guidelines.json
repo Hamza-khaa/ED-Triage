@@ -1,0 +1,162 @@
+[
+  {
+    "id": "pneumonia_community_01",
+    "condition": "Pneumonia",
+    "icd_codes": ["J18.9", "J15.9"],
+    "esi_range": [2, 3],
+    "guideline": "Community-Acquired Pneumonia (CAP) Management: Assess severity using CURB-65 score (Confusion, Urea>7, RR>=30, BP<90/60, Age>=65). Score 0-1: outpatient treatment. Score 2: consider short admission. Score 3-5: admit, consider ICU. Empiric antibiotics: Amoxicillin 500mg TDS for mild, Co-amoxiclav + Clarithromycin for moderate, IV Co-amoxiclav + IV Clarithromycin for severe. Order: CXR, blood cultures, CRP, FBC, U&E. Repeat CXR at 6 weeks. Admit if SpO2 < 92% on air or hemodynamically unstable.",
+    "source": "BTS Guidelines for CAP 2023"
+  },
+  {
+    "id": "pneumonia_severe_02",
+    "condition": "Severe Pneumonia",
+    "icd_codes": ["J18.9"],
+    "esi_range": [1, 2],
+    "guideline": "Severe Pneumonia requiring ICU: Start IV Piperacillin-Tazobactam 4.5g TDS + IV Clarithromycin 500mg BD. If Legionella suspected: add Levofloxacin. Obtain sputum culture, blood cultures x2, Legionella urinary antigen, Pneumococcal antigen. Target SpO2 94-98%. Consider NIV if Type 2 respiratory failure. Intubate if GCS<8, refractory hypoxemia, or respiratory exhaustion. Daily CRP monitoring. Step-down antibiotics after 48h clinical improvement.",
+    "source": "BTS Severe CAP Protocol"
+  },
+  {
+    "id": "chest_pain_acs_01",
+    "condition": "Acute Coronary Syndrome",
+    "icd_codes": ["R07.9", "I21.9", "I20.0"],
+    "esi_range": [1, 2],
+    "guideline": "Suspected ACS Management: Immediate 12-lead ECG within 10 minutes. MONA protocol: Morphine 2-4mg IV (if pain >7/10), Oxygen (only if SpO2<94%), Nitrates (GTN 400mcg SL, repeat x3), Aspirin 300mg STAT chewed. If STEMI: activate Cath Lab, target door-to-balloon <90 minutes, give Ticagrelor 180mg loading. If NSTEMI: Fondaparinux 2.5mg SC, serial troponins at 0h and 3h, calculate GRACE score. High-risk NSTEMI: early invasive strategy within 24h.",
+    "source": "AHA/ACC STEMI/NSTEMI Guidelines 2023"
+  },
+  {
+    "id": "chest_pain_low_risk_02",
+    "condition": "Low-Risk Chest Pain",
+    "icd_codes": ["R07.9"],
+    "esi_range": [3, 4],
+    "guideline": "Low-Risk Chest Pain (HEART score <=3): Serial troponins at 0h and 3h. If both negative and ECG normal: discharge with GP follow-up in 72h. Prescribe GTN spray PRN, advise return if pain worsens or becomes continuous. Consider stress test as outpatient within 2 weeks. Risk factor modification counseling: smoking cessation, statin if LDL>2.6, BP control.",
+    "source": "ESC Chest Pain Guidelines"
+  },
+  {
+    "id": "stroke_acute_01",
+    "condition": "Acute Stroke",
+    "icd_codes": ["I64", "I63.9"],
+    "esi_range": [1, 2],
+    "guideline": "Acute Stroke Protocol: Activate Stroke Code. Immediate non-contrast CT head to rule out hemorrhage. If ischemic stroke and within 4.5h of onset: IV Alteplase 0.9mg/kg (max 90mg), 10% bolus then 90% over 60 minutes. Check BP <185/110 before thrombolysis. If large vessel occlusion on CTA: consider mechanical thrombectomy up to 24h (if salvageable penumbra on perfusion imaging). Admit to Stroke Unit. NPO until swallow assessment. Start Aspirin 300mg after 24h (post-thrombolysis).",
+    "source": "AHA/ASA Stroke Guidelines 2024"
+  },
+  {
+    "id": "asthma_acute_01",
+    "condition": "Acute Asthma Exacerbation",
+    "icd_codes": ["J45.9", "J46"],
+    "esi_range": [2, 3],
+    "guideline": "Acute Asthma Management: Assess severity — Moderate: PEF 50-75%, can speak sentences. Severe: PEF 33-50%, can't complete sentences, RR>25, HR>110. Life-threatening: PEF<33%, SpO2<92%, silent chest, cyanosis. Treatment: Salbutamol 5mg nebulized (back-to-back if severe), Ipratropium 500mcg neb, Prednisolone 40mg PO (or Hydrocortisone 100mg IV). If no response: IV Magnesium 2g over 20min. If life-threatening: ICU, consider Aminophylline infusion or intubation. Discharge when PEF>75% and stable on 4-hourly inhalers.",
+    "source": "BTS/SIGN Asthma Guideline 2024"
+  },
+  {
+    "id": "fracture_basic_01",
+    "condition": "Fracture Management",
+    "icd_codes": ["T14.8", "S82.9", "S52.9"],
+    "esi_range": [3, 4],
+    "guideline": "Fracture Initial Management: Assess neurovascular status distal to fracture (pulse, sensation, motor). Immobilize with appropriate splint. Analgesia: Paracetamol 1g + Ibuprofen 400mg, escalate to Morphine 0.1mg/kg IV if severe. Open fractures: IV Co-amoxiclav 1.2g + tetanus status, urgent orthopedic referral. Closed fractures: X-ray AP and lateral, backslab/splint, orthopedic clinic within 7 days. Ottawa Ankle Rules: X-ray only if unable to weight-bear 4 steps or bony tenderness at malleolar tip/base of 5th metatarsal.",
+    "source": "NICE Fracture Guidelines"
+  },
+  {
+    "id": "allergic_reaction_01",
+    "condition": "Anaphylaxis",
+    "icd_codes": ["T78.4", "T78.2"],
+    "esi_range": [1, 2],
+    "guideline": "Anaphylaxis Management: Remove trigger if possible. IM Adrenaline 0.5mg (1:1000) into anterolateral thigh — repeat every 5 min if no improvement. High-flow O2 15L via non-rebreather. IV fluid bolus 20ml/kg crystalloid if hypotensive. Position: flat with legs elevated (or sitting up if respiratory distress). If refractory: IV Adrenaline infusion 0.1mcg/kg/min. After stabilization: Chlorphenamine 10mg IM, Hydrocortisone 200mg IV. Observe minimum 6-12 hours (biphasic reactions). Discharge with EpiPen prescription and allergy clinic referral within 6 weeks.",
+    "source": "Resuscitation Council UK Anaphylaxis Guidelines"
+  },
+  {
+    "id": "seizure_01",
+    "condition": "Seizure / Status Epilepticus",
+    "icd_codes": ["R56.9", "G41.9"],
+    "esi_range": [2, 3],
+    "guideline": "Seizure Management: If actively seizing >5 min = Status Epilepticus. First-line: IV Lorazepam 4mg (or buccal Midazolam 10mg if no IV). Wait 5 min, repeat once if still seizing. Second-line: IV Levetiracetam 60mg/kg (max 4.5g) over 10 min OR IV Phenytoin 20mg/kg over 20 min (with cardiac monitoring). Third-line (refractory): RSI and intubation, Propofol/Midazolam infusion in ICU. Post-ictal: recovery position, check glucose, consider CT head if first seizure or focal features. Bloods: glucose, calcium, magnesium, FBC, U&E, anticonvulsant levels.",
+    "source": "NICE Status Epilepticus Guideline"
+  },
+  {
+    "id": "overdose_01",
+    "condition": "Drug Overdose",
+    "icd_codes": ["T50.9", "T39.1"],
+    "esi_range": [2, 3],
+    "guideline": "Overdose General Management: ABC assessment, GCS monitoring. Paracetamol OD: Check 4h level, plot on Rumack-Matthew nomogram, start IV N-Acetylcysteine (NAC) if above treatment line (150mg/kg in 200ml over 1h, then 50mg/kg in 500ml over 4h, then 100mg/kg in 1L over 16h). Opioid OD: IV Naloxone 400mcg, repeat every 2-3 min (max 10mg), consider infusion if long-acting opioid. Benzodiazepine OD: Supportive (Flumazenil only in iatrogenic OD, NOT recreational). All OD: ECG (QTc), bloods (paracetamol level, salicylate, LFT, INR), psychiatric review before discharge.",
+    "source": "Toxbase / NICE Poisoning Guidelines"
+  },
+  {
+    "id": "sepsis_01",
+    "condition": "Sepsis",
+    "icd_codes": ["R65.2", "A41.9"],
+    "esi_range": [1, 2],
+    "guideline": "Sepsis Six (within 1 hour): 1) Take blood cultures. 2) Check lactate. 3) Give high-flow oxygen (target SpO2 94-98%). 4) Give IV antibiotics (Piperacillin-Tazobactam 4.5g if unknown source). 5) Give IV fluid bolus 30ml/kg crystalloid. 6) Measure urine output (catheterize). If lactate >4 or MAP<65 after fluids: start Noradrenaline infusion, admit ICU. Repeat lactate at 1h and 6h. Target MAP>=65. Source control within 12h if surgical source identified.",
+    "source": "Surviving Sepsis Campaign 2021"
+  },
+  {
+    "id": "diabetic_emergency_01",
+    "condition": "Diabetic Ketoacidosis",
+    "icd_codes": ["E11.1", "E10.1"],
+    "esi_range": [2, 3],
+    "guideline": "DKA Management: Criteria: glucose>11, pH<7.3, ketones>3, bicarb<15. Start IV 0.9% NaCl 1L over 1h, then 1L over 2h, then 1L over 4h. Fixed-rate insulin infusion 0.1 units/kg/h. Monitor glucose hourly, ketones/VBG 2-hourly. Add 10% dextrose when glucose <14. Potassium replacement: if K<3.5 give 40mmol/L in fluids (URGENT), if 3.5-5.5 give 20mmol/L. Target: ketones falling >0.5/h, bicarb rising >3/h, glucose falling 3/h. Resolve: pH>7.3, ketones<0.6, eating. Then switch to SC insulin (overlap 30min).",
+    "source": "JBDS DKA Guidelines 2023"
+  },
+  {
+    "id": "headache_red_flags_01",
+    "condition": "Headache with Red Flags",
+    "icd_codes": ["R51", "G44.1"],
+    "esi_range": [2, 3],
+    "guideline": "Headache Red Flag Assessment (SNOOP): Systemic symptoms (fever, weight loss), Neurological signs, Onset sudden (thunderclap), Older age (>50 new onset), Pattern change. Thunderclap headache: URGENT CT head + LP (if CT normal) to rule out SAH. Temporal arteritis (>50, jaw claudication, scalp tenderness): check ESR/CRP, start Prednisolone 60mg immediately, temporal artery biopsy within 2 weeks. Raised ICP signs (papilledema, worse lying flat): urgent CT + neurosurgical referral.",
+    "source": "NICE Headache Guidelines"
+  },
+  {
+    "id": "bleeding_gi_01",
+    "condition": "GI Bleeding",
+    "icd_codes": ["R58", "K92.2", "K92.1"],
+    "esi_range": [2, 3],
+    "guideline": "Upper GI Bleed Management: Assess using Glasgow-Blatchford Score. If score>=6: admit. Resuscitate: 2 large-bore IV cannulae, crossmatch 4 units, IV crystalloid. Transfuse if Hb<70 (target 70-90). IV Omeprazole 80mg bolus then 8mg/h infusion (if suspected peptic ulcer). If variceal bleed suspected (known liver disease): IV Terlipressin 2mg + IV Co-amoxiclav. Urgent endoscopy within 24h (within 2h if hemodynamically unstable). Keep NPO. Group & Save, FBC, coag, U&E, LFT.",
+    "source": "NICE GI Bleeding Guidelines 2023"
+  },
+  {
+    "id": "suicidal_ideation_01",
+    "condition": "Suicidal Ideation",
+    "icd_codes": ["R45.851"],
+    "esi_range": [2, 3],
+    "guideline": "Suicidal Ideation Management: Ensure patient safety — remove access to means (sharps, ligature points, medications). 1:1 nursing observation. Assess using Columbia Suicide Severity Rating Scale (C-SSRS). Document: current ideation, plan specificity, prior attempts, protective factors. Medical clearance if overdose taken. Psychiatric liaison referral within 4 hours. Do NOT discharge without psychiatric assessment. If high risk (active plan + means): consider Mental Health Act assessment for involuntary admission if patient refuses voluntary admission.",
+    "source": "NICE Self-Harm Guidelines / Royal College Psychiatrists"
+  },
+  {
+    "id": "abdominal_pain_01",
+    "condition": "Acute Abdomen",
+    "icd_codes": ["R10.9", "R10.0"],
+    "esi_range": [2, 3],
+    "guideline": "Acute Abdominal Pain Assessment: Analgesia first (do NOT withhold — Morphine 0.1mg/kg IV does not mask surgical signs). Bloods: FBC, CRP, amylase, LFT, U&E, lactate, Group & Save. Urine: dipstick + pregnancy test (all females of reproductive age). Imaging: erect CXR (perforation), USS (RUQ/RIF/gynae), CT abdomen with contrast if diagnosis unclear. Surgical referral criteria: peritonism, free air, lactate>4, hemodynamic instability. Common surgical emergencies: appendicitis (RIF), cholecystitis (RUQ), bowel obstruction (distension + vomiting), perforated ulcer (sudden severe + rigid abdomen).",
+    "source": "Royal College of Surgeons Emergency Surgery Guidelines"
+  },
+  {
+    "id": "hypertensive_crisis_01",
+    "condition": "Hypertensive Emergency",
+    "icd_codes": ["I10", "I16.1"],
+    "esi_range": [2, 3],
+    "guideline": "Hypertensive Emergency (BP>180/120 with end-organ damage): Identify target organ damage: headache/confusion (encephalopathy), chest pain (ACS/dissection), SOB (pulmonary edema), focal neuro (stroke). IV Labetalol 20mg bolus then infusion 1-2mg/min. Alternative: IV GTN infusion (if pulmonary edema/ACS). Target: reduce MAP by 20-25% in first hour, then to 160/100 over next 6h. Do NOT drop BP rapidly. If aortic dissection suspected: target HR<60 and SBP<120, use IV Esmolol. Urgent CT head if neurological signs.",
+    "source": "ESC Hypertension Guidelines 2023"
+  },
+  {
+    "id": "sprain_minor_01",
+    "condition": "Ankle Sprain / Minor MSK Injury",
+    "icd_codes": ["S93.4", "M79.9", "R60.9"],
+    "esi_range": [4, 5],
+    "guideline": "Minor Musculoskeletal Injury Management: Apply Ottawa Ankle/Knee Rules to determine if X-ray needed. Treatment: RICE protocol (Rest, Ice 20min every 2-4h, Compression bandage, Elevation). Analgesia: Paracetamol 1g QDS + Ibuprofen 400mg TDS (with food) for 5-7 days. Provide crutches if unable to weight-bear. No immobilization for Grade 1-2 sprains. Early mobilization and physiotherapy referral. Return precautions: worsening pain, inability to weight-bear after 72h, significant swelling increase. Follow-up with GP in 1 week if not improving.",
+    "source": "NICE Sprains and Strains Management"
+  },
+  {
+    "id": "fever_workup_01",
+    "condition": "Fever of Unknown Origin / Infection Workup",
+    "icd_codes": ["R50.9"],
+    "esi_range": [3, 4],
+    "guideline": "Fever Assessment in ED: Check for source — respiratory (cough, crackles), urinary (dysuria, frequency), abdominal (tenderness), skin (cellulitis, wound), CNS (neck stiffness, photophobia). Investigations: FBC, CRP, blood cultures x2, urinalysis + MSU, CXR. If meningism: do NOT delay antibiotics for LP — give IV Ceftriaxone 2g immediately. Admit criteria: temp>39 with no source, immunocompromised, sepsis criteria met, unable to tolerate oral intake. Discharge criteria: source identified, able to take oral antibiotics, reliable follow-up.",
+    "source": "NICE Fever in Adults Guidelines"
+  },
+  {
+    "id": "cardiac_arrest_01",
+    "condition": "Cardiac Arrest",
+    "icd_codes": ["I46.9"],
+    "esi_range": [1, 1],
+    "guideline": "Adult Cardiac Arrest (ALS Algorithm): Confirm arrest: unresponsive + not breathing normally. Start CPR 30:2 immediately. Attach defibrillator. Shockable rhythm (VF/pulseless VT): Defibrillate 150-200J biphasic, resume CPR 2 min, then reassess. After 3rd shock: IV Adrenaline 1mg + IV Amiodarone 300mg. Non-shockable (PEA/Asystole): IV Adrenaline 1mg immediately, repeat every 3-5 min. Treat reversible causes (4Hs 4Ts): Hypoxia, Hypovolemia, Hypo/Hyperkalaemia, Hypothermia, Tension pneumothorax, Tamponade, Toxins, Thrombosis. ROSC: 12-lead ECG, target SpO2 94-98%, MAP>65, consider targeted temperature management 32-36°C.",
+    "source": "Resuscitation Council UK ALS Guidelines 2021"
+  }
+]

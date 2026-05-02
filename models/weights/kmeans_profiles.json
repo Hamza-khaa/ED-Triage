@@ -1,0 +1,143 @@
+[
+  {
+    "cluster_id": 0,
+    "name": "Sepsis / Inflammatory",
+    "description": "High WBC, elevated lactate, fever, tachycardia \u2014 infectious or septic pattern",
+    "dominant_esi": 2,
+    "size": 8920,
+    "esi_distribution": {
+      "1": 0.04,
+      "2": 0.96,
+      "3": 0.0
+    },
+    "mean_vitals": {
+      "systolic_bp": 144.9,
+      "diastolic_bp": 89.4,
+      "heart_rate": 104.5,
+      "respiratory_rate": 22.0,
+      "temperature": 38.2,
+      "spo2": 92.8,
+      "pain_score": 7.1,
+      "age": 52.0,
+      "wbc": 11.9,
+      "hemoglobin": 12.3,
+      "platelet_count": 214.9,
+      "creatinine": 1.4,
+      "troponin": 0.1,
+      "lactate": 2.1
+    }
+  },
+  {
+    "cluster_id": 1,
+    "name": "Low Acuity",
+    "description": "Near-normal vitals, single resource needed",
+    "dominant_esi": 4,
+    "size": 27618,
+    "esi_distribution": {
+      "1": 0.0,
+      "3": 0.08,
+      "4": 0.76,
+      "5": 0.16
+    },
+    "mean_vitals": {
+      "systolic_bp": 119.7,
+      "diastolic_bp": 77.8,
+      "heart_rate": 74.9,
+      "respiratory_rate": 16.0,
+      "temperature": 37.0,
+      "spo2": 98.0,
+      "pain_score": 2.1,
+      "age": 51.9,
+      "wbc": 7.6,
+      "hemoglobin": 13.9,
+      "platelet_count": 248.0,
+      "creatinine": 0.9,
+      "troponin": 0.0,
+      "lactate": 1.2
+    }
+  },
+  {
+    "cluster_id": 2,
+    "name": "Moderate / Urgent",
+    "description": "Mildly abnormal vitals, requires multiple resources",
+    "dominant_esi": 3,
+    "size": 36399,
+    "esi_distribution": {
+      "1": 0.0,
+      "2": 0.02,
+      "3": 0.96,
+      "4": 0.02,
+      "5": 0.0
+    },
+    "mean_vitals": {
+      "systolic_bp": 129.9,
+      "diastolic_bp": 81.8,
+      "heart_rate": 88.3,
+      "respiratory_rate": 17.9,
+      "temperature": 37.5,
+      "spo2": 96.0,
+      "pain_score": 5.0,
+      "age": 51.9,
+      "wbc": 7.6,
+      "hemoglobin": 13.9,
+      "platelet_count": 249.0,
+      "creatinine": 0.9,
+      "troponin": 0.0,
+      "lactate": 1.2
+    }
+  },
+  {
+    "cluster_id": 3,
+    "name": "Respiratory Distress",
+    "description": "Low SpO2, tachypnea, borderline hypoxia \u2014 acute respiratory compromise",
+    "dominant_esi": 2,
+    "size": 8526,
+    "esi_distribution": {
+      "1": 0.02,
+      "2": 0.76,
+      "3": 0.22
+    },
+    "mean_vitals": {
+      "systolic_bp": 145.4,
+      "diastolic_bp": 90.3,
+      "heart_rate": 103.7,
+      "respiratory_rate": 21.9,
+      "temperature": 38.2,
+      "spo2": 93.0,
+      "pain_score": 6.6,
+      "age": 52.2,
+      "wbc": 8.4,
+      "hemoglobin": 13.6,
+      "platelet_count": 241.7,
+      "creatinine": 0.9,
+      "troponin": 0.0,
+      "lactate": 1.4
+    }
+  },
+  {
+    "cluster_id": 4,
+    "name": "Cardiac Critical",
+    "description": "Elevated troponin, tachycardia, hypotension \u2014 acute cardiac events",
+    "dominant_esi": 1,
+    "size": 279,
+    "esi_distribution": {
+      "1": 1.0
+    },
+    "mean_vitals": {
+      "systolic_bp": 126.3,
+      "diastolic_bp": 73.7,
+      "heart_rate": 94.3,
+      "respiratory_rate": 18.9,
+      "temperature": 37.5,
+      "spo2": 87.6,
+      "pain_score": 9.0,
+      "age": 52.3,
+      "wbc": 9.7,
+      "hemoglobin": 10.5,
+      "platelet_count": 179.7,
+      "creatinine": 1.8,
+      "troponin": 0.9,
+      "lactate": 3.4
+    }
+  }
+]
