@@ -1,6 +1,6 @@
 # Agentic Clinical Intelligence Partner
 
-This is my semester project. It's a multi-agent system that helps with emergency department triage and patient monitoring.
+This is my ai-ml semester project. It's a multi-agent system that helps with emergency department triage and patient monitoring for hospitals and clinics .
 
 ## What it does
 
